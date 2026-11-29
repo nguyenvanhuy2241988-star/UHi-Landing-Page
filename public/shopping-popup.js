@@ -33,7 +33,6 @@
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
     });
-    dialog.querySelectorAll('.uhi-popup-shop').forEach(link => link.addEventListener('click', close));
     dialog.addEventListener('close', () => {
       document.body.style.overflow = oldOverflow;
       try { localStorage.setItem(key, String(Date.now())); } catch {}
@@ -49,7 +48,7 @@
     const distance = document.documentElement.scrollHeight - innerHeight;
     if (distance > 0 && scrollY / distance >= .5) show();
   }
-  timer = setTimeout(show, 15000);
+  timer = setTimeout(show, 10000);
   window.addEventListener('scroll', onScroll, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (!shown && document.visibilityState === 'visible') timer = setTimeout(show, 15000); });
+  document.addEventListener('visibilitychange', () => { if (!shown && document.visibilityState === 'visible') timer = setTimeout(show, 10000); });
 })();
